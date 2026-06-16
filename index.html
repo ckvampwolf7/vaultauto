@@ -4,469 +4,620 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="VaultAuto — Premium auto parts for brakes, filters, spark plugs and performance upgrades. Authorized reseller. Free shipping on orders $49+.">
-<title>VaultAuto | Quality Auto Parts — Free Shipping</title>
+<title>VaultAuto | Quality Auto Parts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;1,14..32,300&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-    --blue:    #185FA5;
-    --blue-lt: #E6F1FB;
-    --blue-dk: #0C447C;
-    --text:    #111111;
-    --muted:   #6B7280;
-    --hint:    #9CA3AF;
-    --bg:      #FFFFFF;
-    --bg2:     #F7F8FA;
-    --border:  rgba(0,0,0,0.1);
-    --radius:  10px;
-    --radius-lg: 14px;
-  }
+:root {
+  --blue:      #185FA5;
+  --blue-lt:   #E6F1FB;
+  --blue-mid:  #B5D4F4;
+  --blue-dk:   #0C447C;
+  --text:      #0F0F0F;
+  --text-2:    #5C5C5C;
+  --text-3:    #9E9E9E;
+  --bg:        #FFFFFF;
+  --bg-2:      #F8F9FA;
+  --bg-3:      #F2F3F5;
+  --border:    rgba(0,0,0,0.08);
+  --border-2:  rgba(0,0,0,0.14);
+  --r:         8px;
+  --r-lg:      14px;
+  --r-xl:      20px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --ease:      cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-  html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-  body {
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--text);
-    background: var(--bg);
-    -webkit-font-smoothing: antialiased;
-  }
+/* ── UTILS ── */
+.container { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+.eyebrow {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 1.4px; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 12px;
+  display: block;
+}
+.h2 { font-size: 32px; font-weight: 300; letter-spacing: -0.6px; line-height: 1.2; color: var(--text); }
+.h2 strong { font-weight: 500; }
+.lead { font-size: 16px; color: var(--text-2); line-height: 1.7; max-width: 520px; }
 
-  /* ── UTILITIES ── */
-  .container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
-  .label { font-size: 11px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: var(--hint); margin-bottom: 8px; }
-  .section-title { font-size: 28px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 10px; }
-  .section-sub { font-size: 15px; color: var(--muted); max-width: 500px; line-height: 1.65; }
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 0.5px solid var(--border);
+}
+.nav-wrap { display: flex; align-items: center; height: 58px; gap: 40px; }
+.logo {
+  font-size: 16px; font-weight: 500; letter-spacing: -0.3px;
+  text-decoration: none; color: var(--text); flex-shrink: 0;
+}
+.logo em { font-style: normal; color: var(--blue); }
+.nav-links { display: flex; gap: 32px; list-style: none; flex: 1; }
+.nav-links a {
+  font-size: 13px; font-weight: 400; color: var(--text-2);
+  text-decoration: none; transition: color .15s;
+  letter-spacing: 0.1px;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.nav-link-cta {
+  font-size: 13px; color: var(--text-2); text-decoration: none;
+  transition: color .15s;
+}
+.nav-link-cta:hover { color: var(--text); }
+.nav-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 500;
+  padding: 7px 16px;
+  background: var(--text); color: var(--bg);
+  border: none; border-radius: 100px;
+  cursor: pointer; text-decoration: none;
+  transition: opacity .15s;
+  white-space: nowrap;
+}
+.nav-btn:hover { opacity: 0.82; }
+.nav-btn svg { width: 12px; height: 12px; }
 
-  /* ── NAV ── */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(255,255,255,0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 0.5px solid var(--border);
-  }
-  .nav-inner {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 60px;
-  }
-  .logo { font-size: 17px; font-weight: 600; letter-spacing: -0.4px; text-decoration: none; color: var(--text); }
-  .logo span { color: var(--blue); }
-  .nav-links { display: flex; gap: 28px; list-style: none; }
-  .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color .15s; }
-  .nav-links a:hover { color: var(--text); }
-  .nav-cta {
-    font-size: 12px; font-weight: 500;
-    padding: 8px 18px;
-    background: var(--blue);
-    color: #fff;
-    border: none; border-radius: var(--radius);
-    cursor: pointer; text-decoration: none;
-    display: inline-flex; align-items: center; gap: 5px;
-    transition: background .15s;
-  }
-  .nav-cta:hover { background: var(--blue-dk); }
-  .nav-cta svg { width: 13px; height: 13px; }
-  .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+/* ── HERO ── */
+.hero {
+  padding: 100px 0 88px;
+  text-align: center;
+  border-bottom: 0.5px solid var(--border);
+}
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 400; color: var(--text-2);
+  border: 0.5px solid var(--border-2);
+  padding: 5px 14px; border-radius: 100px;
+  margin-bottom: 32px;
+}
+.hero-kicker span { width: 6px; height: 6px; border-radius: 50%; background: #22C55E; display: block; flex-shrink: 0; }
+.hero h1 {
+  font-size: clamp(38px, 5.5vw, 60px);
+  font-weight: 300; letter-spacing: -1.5px; line-height: 1.08;
+  margin-bottom: 24px; color: var(--text);
+}
+.hero h1 strong { font-weight: 500; }
+.hero h1 em { font-style: italic; color: var(--blue); font-weight: 300; }
+.hero-sub {
+  font-size: 17px; font-weight: 300; color: var(--text-2);
+  line-height: 1.7; max-width: 460px;
+  margin: 0 auto 44px;
+}
+.hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 14px; font-weight: 500;
+  padding: 13px 26px; border-radius: 100px;
+  cursor: pointer; text-decoration: none;
+  transition: all .2s var(--ease);
+  white-space: nowrap;
+}
+.btn svg { width: 15px; height: 15px; }
+.btn-dark { background: var(--text); color: #fff; border: none; }
+.btn-dark:hover { opacity: 0.82; transform: translateY(-1px); }
+.btn-outline {
+  background: transparent; color: var(--text);
+  border: 0.5px solid var(--border-2);
+}
+.btn-outline:hover { background: var(--bg-2); }
 
-  /* ── HERO ── */
-  .hero { padding: 96px 0 80px; text-align: center; }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 12px; font-weight: 500; color: var(--blue);
-    background: var(--blue-lt); padding: 5px 14px; border-radius: 20px;
-    margin-bottom: 28px;
-  }
-  .hero h1 {
-    font-size: clamp(34px, 5vw, 52px);
-    font-weight: 600; letter-spacing: -1.2px; line-height: 1.1;
-    margin-bottom: 20px;
-  }
-  .hero h1 em { font-style: normal; color: var(--blue); }
-  .hero-sub {
-    font-size: 17px; color: var(--muted); line-height: 1.65;
-    max-width: 480px; margin: 0 auto 40px;
-  }
-  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .btn-primary {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 14px; font-weight: 500; padding: 13px 28px;
-    background: var(--blue); color: #fff;
-    border: none; border-radius: var(--radius); cursor: pointer;
-    text-decoration: none; transition: background .15s;
-  }
-  .btn-primary:hover { background: var(--blue-dk); }
-  .btn-secondary {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 14px; font-weight: 500; padding: 13px 28px;
-    background: transparent; color: var(--text);
-    border: 0.5px solid rgba(0,0,0,0.2); border-radius: var(--radius);
-    cursor: pointer; text-decoration: none; transition: background .15s;
-  }
-  .btn-secondary:hover { background: var(--bg2); }
-  .btn-primary svg, .btn-secondary svg { width: 15px; height: 15px; }
+/* ── TRUST STRIP ── */
+.trust-strip { padding: 0; background: var(--bg-2); border-bottom: 0.5px solid var(--border); }
+.trust-scroll {
+  display: flex; align-items: center;
+  padding: 14px 0; gap: 0; overflow-x: auto;
+  scrollbar-width: none;
+}
+.trust-scroll::-webkit-scrollbar { display: none; }
+.trust-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 28px;
+  font-size: 13px; font-weight: 400; color: var(--text-2);
+  white-space: nowrap; flex-shrink: 0;
+  border-right: 0.5px solid var(--border);
+}
+.trust-item:last-child { border-right: none; }
+.trust-item svg { width: 15px; height: 15px; color: var(--blue); flex-shrink: 0; }
 
-  /* ── TRUST BAR ── */
-  .trust-bar {
-    border-top: 0.5px solid var(--border);
-    border-bottom: 0.5px solid var(--border);
-    padding: 18px 0;
-  }
-  .trust-inner {
-    display: flex; justify-content: center;
-    gap: 36px; flex-wrap: wrap;
-  }
-  .trust-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-  .trust-item svg { width: 16px; height: 16px; color: var(--blue); flex-shrink: 0; }
+/* ── SECTION SHELL ── */
+.section { padding: 88px 0; }
+.section-alt { padding: 88px 0; background: var(--bg-2); }
+.section-head { margin-bottom: 52px; }
+.section-head-row {
+  display: flex; align-items: flex-end;
+  justify-content: space-between; gap: 20px; flex-wrap: wrap;
+}
+.view-link {
+  font-size: 13px; color: var(--blue); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 4px;
+  white-space: nowrap; margin-bottom: 4px;
+  transition: gap .15s;
+}
+.view-link:hover { gap: 7px; }
+.view-link svg { width: 14px; height: 14px; }
 
-  /* ── CATEGORIES ── */
-  .cat-section { padding: 80px 0; }
-  .cat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px; margin-top: 36px;
-  }
-  .cat-card {
-    border: 0.5px solid var(--border); border-radius: var(--radius-lg);
-    padding: 22px; cursor: pointer; text-decoration: none; color: var(--text);
-    display: block; transition: border-color .15s, box-shadow .15s;
-  }
-  .cat-card:hover { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-lt); }
-  .cat-icon {
-    width: 40px; height: 40px; border-radius: var(--radius);
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 16px;
-  }
-  .cat-icon svg { width: 20px; height: 20px; }
-  .cat-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
-  .cat-count { font-size: 12px; color: var(--hint); }
+/* ── CATEGORY GRID ── */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.cat-card {
+  border: 0.5px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 22px 18px;
+  cursor: pointer; text-decoration: none; color: var(--text);
+  display: block;
+  transition: border-color .2s, box-shadow .2s, transform .2s var(--ease);
+  background: var(--bg);
+}
+.cat-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-lt);
+  transform: translateY(-2px);
+}
+.cat-icon {
+  width: 38px; height: 38px; border-radius: var(--r);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+}
+.cat-icon svg { width: 19px; height: 19px; }
+.cat-name { font-size: 13px; font-weight: 500; margin-bottom: 5px; line-height: 1.3; }
+.cat-meta { font-size: 11px; color: var(--text-3); }
 
-  /* ── PRODUCTS ── */
-  .prod-section { padding: 80px 0; background: var(--bg2); }
-  .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; flex-wrap: wrap; gap: 12px; }
-  .view-all { font-size: 13px; color: var(--blue); text-decoration: none; display: flex; align-items: center; gap: 4px; }
-  .view-all svg { width: 14px; height: 14px; }
-  .prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-  .prod-card {
-    background: var(--bg); border: 0.5px solid var(--border);
-    border-radius: var(--radius-lg); overflow: hidden;
-    transition: box-shadow .15s;
-  }
-  .prod-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
-  .prod-img {
-    height: 140px; background: var(--bg2);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .prod-img svg { width: 48px; height: 48px; color: #D1D5DB; }
-  .prod-body { padding: 16px; }
-  .prod-brand { font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--hint); margin-bottom: 5px; }
-  .prod-name { font-size: 14px; font-weight: 500; line-height: 1.4; margin-bottom: 14px; }
-  .prod-foot { display: flex; align-items: center; justify-content: space-between; }
-  .prod-price { font-size: 17px; font-weight: 600; color: var(--blue); }
-  .prod-badge { font-size: 10px; padding: 3px 8px; border-radius: 10px; }
-  .badge-pop { background: #FAEEDA; color: #854F0B; }
-  .badge-new { background: var(--blue-lt); color: var(--blue); }
-  .prod-cta {
-    width: 100%; margin-top: 12px; padding: 10px;
-    font-size: 13px; font-weight: 500; color: var(--blue);
-    background: var(--blue-lt); border: none; border-radius: var(--radius);
-    cursor: pointer; text-align: center; text-decoration: none;
-    display: block; transition: background .15s;
-  }
-  .prod-cta:hover { background: #B5D4F4; }
+/* ── PRODUCT GRID ── */
+.prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.prod-card {
+  background: var(--bg); border: 0.5px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden;
+  transition: box-shadow .2s, transform .2s var(--ease);
+  display: flex; flex-direction: column;
+}
+.prod-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.prod-thumb {
+  height: 148px; background: var(--bg-3);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.prod-thumb svg { width: 44px; height: 44px; color: #CBD5E1; }
+.prod-pill {
+  position: absolute; top: 10px; left: 10px;
+  font-size: 10px; font-weight: 500; padding: 3px 9px;
+  border-radius: 100px;
+}
+.pill-hot { background: #FEF3C7; color: #92400E; }
+.pill-new { background: var(--blue-lt); color: var(--blue-dk); }
+.prod-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+.prod-brand {
+  font-size: 10px; font-weight: 500; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--text-3); margin-bottom: 6px;
+}
+.prod-name { font-size: 13px; font-weight: 400; line-height: 1.45; margin-bottom: auto; padding-bottom: 14px; }
+.prod-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 0.5px solid var(--border); }
+.prod-price { font-size: 16px; font-weight: 500; color: var(--text); }
+.prod-action {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 500; color: var(--blue);
+  text-decoration: none; transition: gap .15s;
+}
+.prod-action:hover { gap: 7px; }
+.prod-action svg { width: 13px; height: 13px; }
 
-  /* ── WHY US ── */
-  .why-section { padding: 80px 0; }
-  .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; margin-top: 48px; }
-  .feat-item {}
-  .feat-icon { width: 44px; height: 44px; background: var(--blue-lt); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
-  .feat-icon svg { width: 22px; height: 22px; color: var(--blue); }
-  .feat-title { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
-  .feat-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+/* ── WHY SECTION ── */
+.why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 0.5px solid var(--border); border-radius: var(--r-xl); overflow: hidden; }
+.why-item { padding: 36px 32px; background: var(--bg); }
+.why-num { font-size: 11px; font-weight: 500; color: var(--text-3); letter-spacing: 0.5px; margin-bottom: 20px; }
+.why-title { font-size: 17px; font-weight: 500; margin-bottom: 10px; line-height: 1.3; }
+.why-desc { font-size: 14px; color: var(--text-2); line-height: 1.65; }
 
-  /* ── TESTIMONIALS ── */
-  .testi-section { padding: 80px 0; background: var(--bg2); }
-  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 40px; }
-  .testi-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 22px; }
-  .stars { display: flex; gap: 2px; margin-bottom: 12px; }
-  .stars svg { width: 14px; height: 14px; fill: #F59E0B; color: #F59E0B; }
-  .testi-text { font-size: 14px; color: var(--text); line-height: 1.65; margin-bottom: 16px; }
-  .testi-author { font-size: 13px; font-weight: 500; }
-  .testi-meta { font-size: 12px; color: var(--hint); margin-top: 2px; }
+/* ── STATS BAR ── */
+.stats-bar {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border: 0.5px solid var(--border); border-radius: var(--r-xl);
+  overflow: hidden; margin-top: 56px;
+}
+.stat-item {
+  padding: 28px 24px; text-align: center;
+  border-right: 0.5px solid var(--border);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num { font-size: 28px; font-weight: 300; letter-spacing: -0.8px; color: var(--text); margin-bottom: 4px; }
+.stat-num strong { font-weight: 500; }
+.stat-label { font-size: 12px; color: var(--text-3); }
 
-  /* ── CTA BANNER ── */
-  .cta-section { padding: 80px 0; text-align: center; }
-  .ebay-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 20px; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; }
-  .cta-section h2 { font-size: 30px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 12px; }
-  .cta-section p { font-size: 15px; color: var(--muted); max-width: 440px; margin: 0 auto 32px; line-height: 1.65; }
-  .ebay-note { font-size: 12px; color: var(--hint); margin-top: 16px; }
+/* ── REVIEWS ── */
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.review-card {
+  background: var(--bg); border: 0.5px solid var(--border);
+  border-radius: var(--r-lg); padding: 24px;
+}
+.stars { display: flex; gap: 2px; margin-bottom: 14px; }
+.stars svg { width: 13px; height: 13px; fill: #F59E0B; color: #F59E0B; }
+.review-text { font-size: 14px; font-weight: 300; color: var(--text); line-height: 1.7; margin-bottom: 18px; font-style: italic; }
+.review-divider { height: 0.5px; background: var(--border); margin-bottom: 14px; }
+.review-author { font-size: 13px; font-weight: 500; }
+.review-vehicle { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+.verified-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; color: #16A34A; margin-top: 6px;
+}
+.verified-badge svg { width: 11px; height: 11px; }
 
-  /* ── FOOTER ── */
-  footer { border-top: 0.5px solid var(--border); padding: 32px 0; }
-  .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-  .footer-logo { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; }
-  .footer-logo span { color: var(--blue); }
-  .footer-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
-  .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color .15s; }
-  .footer-links a:hover { color: var(--text); }
-  .footer-copy { font-size: 12px; color: var(--hint); }
+/* ── CTA SECTION ── */
+.cta-section {
+  padding: 100px 0;
+  text-align: center;
+  border-top: 0.5px solid var(--border);
+}
+.ebay-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 0.5px solid var(--border-2); border-radius: 100px;
+  padding: 6px 16px; margin-bottom: 32px;
+}
+.ebay-dots { display: flex; gap: 4px; }
+.ebay-dot { width: 8px; height: 8px; border-radius: 50%; }
+.ebay-badge span { font-size: 12px; color: var(--text-3); }
+.cta-section .h2 { margin-bottom: 16px; }
+.cta-section .lead { margin: 0 auto 40px; }
+.cta-note { font-size: 12px; color: var(--text-3); margin-top: 20px; }
+.cta-note a { color: var(--text-3); }
 
-  /* ── MOBILE ── */
-  @media (max-width: 640px) {
-    .nav-links { display: none; }
-    .hamburger { display: block; }
-    .hero { padding: 64px 0 56px; }
-    .section-title { font-size: 24px; }
-    .cat-grid, .prod-grid, .feat-grid, .testi-grid { grid-template-columns: 1fr 1fr; }
-    .trust-inner { gap: 16px; }
-    .footer-inner { flex-direction: column; text-align: center; }
-  }
-  @media (max-width: 400px) {
-    .cat-grid, .prod-grid { grid-template-columns: 1fr; }
-  }
+/* ── FOOTER ── */
+footer { border-top: 0.5px solid var(--border); padding: 40px 0 32px; }
+.footer-top {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px; margin-bottom: 40px;
+  padding-bottom: 40px; border-bottom: 0.5px solid var(--border);
+}
+.footer-brand .logo { display: block; margin-bottom: 12px; }
+.footer-brand p { font-size: 13px; color: var(--text-2); line-height: 1.65; max-width: 220px; }
+.footer-col h4 { font-size: 12px; font-weight: 500; color: var(--text); margin-bottom: 14px; letter-spacing: 0.2px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.footer-col ul a { font-size: 13px; color: var(--text-2); text-decoration: none; transition: color .15s; }
+.footer-col ul a:hover { color: var(--text); }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.footer-copy { font-size: 12px; color: var(--text-3); }
+.footer-legal { display: flex; gap: 20px; }
+.footer-legal a { font-size: 12px; color: var(--text-3); text-decoration: none; }
+.footer-legal a:hover { color: var(--text-2); }
+
+/* ── MOBILE ── */
+@media (max-width: 900px) {
+  .cat-grid { grid-template-columns: repeat(3, 1fr); }
+  .prod-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 680px) {
+  .nav-links { display: none; }
+  .nav-link-cta { display: none; }
+  .hero { padding: 72px 0 64px; }
+  .hero h1 { font-size: 36px; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .section, .section-alt { padding: 64px 0; }
+}
+@media (max-width: 400px) {
+  .prod-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
 
-<!-- ── NAV ── -->
+<!-- NAV -->
 <nav>
-  <div class="container nav-inner">
-    <a href="#" class="logo">Vault<span>Auto</span></a>
+  <div class="container nav-wrap">
+    <a href="#" class="logo">Vault<em>Auto</em></a>
     <ul class="nav-links">
       <li><a href="#shop">Shop</a></li>
       <li><a href="#categories">Categories</a></li>
-      <li><a href="#why">Why Us</a></li>
+      <li><a href="#why">Why us</a></li>
       <li><a href="#reviews">Reviews</a></li>
     </ul>
-    <a href="https://www.ebay.com" target="_blank" class="nav-cta">
-      Shop on eBay
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-    </a>
-    <button class="hamburger" aria-label="Open menu">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
+    <div class="nav-right">
+      <a href="mailto:support@vaultauto.com" class="nav-link-cta">Support</a>
+      <a href="https://www.ebay.com" target="_blank" rel="noopener" class="nav-btn">
+        eBay store
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
   </div>
 </nav>
 
-<!-- ── HERO ── -->
+<!-- HERO -->
 <section class="hero">
   <div class="container">
-    <div class="hero-badge">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      Authorized Reseller · Verified Fitment
+    <div class="hero-kicker">
+      <span></span>
+      Authorized reseller · Ships from the US
     </div>
-    <h1>Quality auto parts,<br><em>delivered fast.</em></h1>
-    <p class="hero-sub">Premium maintenance parts for your vehicle — brakes, filters, spark plugs and more. Trusted brands. Competitive prices. Free shipping.</p>
+    <h1>The right part.<br><strong>Every time.</strong> <em>Fast.</em></h1>
+    <p class="hero-sub">Brakes, filters, spark plugs and performance upgrades — from brands you trust, at prices that make sense.</p>
     <div class="hero-actions">
-      <a href="https://www.ebay.com" target="_blank" class="btn-primary">
-        Browse All Parts
+      <a href="https://www.ebay.com" target="_blank" rel="noopener" class="btn btn-dark">
+        Shop all parts
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
-      <a href="#categories" class="btn-secondary">View Categories</a>
+      <a href="#categories" class="btn btn-outline">Browse categories</a>
     </div>
   </div>
 </section>
 
-<!-- ── TRUST BAR ── -->
-<div class="trust-bar">
-  <div class="trust-inner">
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-      Free shipping on $49+
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg>
-      30-day hassle-free returns
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-      Authorized reseller
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" style="fill:#F59E0B"/></svg>
-      4.9★ seller rating on eBay
-    </div>
-    <div class="trust-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.12 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.5a16 16 0 006.59 6.59l.46-.46a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
-      24/7 customer support
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="container">
+    <div class="trust-scroll">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Free shipping on orders $49+
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg>
+        30-day hassle-free returns
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        Authorized reseller
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" style="fill:#F59E0B;"/></svg>
+        4.9★ on eBay · 500+ reviews
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.12 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.5a16 16 0 006.59 6.59l.46-.46a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        Same-day support response
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        eBay Money Back Guarantee
+      </div>
     </div>
   </div>
 </div>
 
-<!-- ── CATEGORIES ── -->
-<section class="cat-section" id="categories">
+<!-- CATEGORIES -->
+<section class="section" id="categories">
   <div class="container">
-    <div class="label">Shop by category</div>
-    <div class="section-title">Find the right part</div>
-    <p class="section-sub">Every listing includes verified Year / Make / Model fitment data — so you always get the right part.</p>
+    <div class="section-head">
+      <div class="section-head-row">
+        <div>
+          <span class="eyebrow">Shop by category</span>
+          <h2 class="h2">Find the <strong>right part</strong><br>for your vehicle</h2>
+        </div>
+        <a href="https://www.ebay.com" target="_blank" rel="noopener" class="view-link">
+          View all listings
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <p class="lead" style="margin-top:14px;">All listings include verified Year / Make / Model fitment data — no guessing, no wrong parts.</p>
+    </div>
     <div class="cat-grid" id="shop">
-      <a href="https://www.ebay.com/sch/i.html?_nkw=brake+pads" target="_blank" class="cat-card">
+      <a href="https://www.ebay.com/sch/i.html?_nkw=brake+pads+rotors" target="_blank" rel="noopener" class="cat-card">
         <div class="cat-icon" style="background:#E6F1FB;">
           <svg viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
         </div>
         <div class="cat-name">Brake Pads & Rotors</div>
-        <div class="cat-count">240+ SKUs available</div>
+        <div class="cat-meta">240+ SKUs</div>
       </a>
-      <a href="https://www.ebay.com/sch/i.html?_nkw=air+filter+car" target="_blank" class="cat-card">
+      <a href="https://www.ebay.com/sch/i.html?_nkw=air+oil+filter+car" target="_blank" rel="noopener" class="cat-card">
         <div class="cat-icon" style="background:#EAF3DE;">
           <svg viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
         </div>
         <div class="cat-name">Air & Oil Filters</div>
-        <div class="cat-count">180+ SKUs available</div>
+        <div class="cat-meta">180+ SKUs</div>
       </a>
-      <a href="https://www.ebay.com/sch/i.html?_nkw=spark+plugs" target="_blank" class="cat-card">
+      <a href="https://www.ebay.com/sch/i.html?_nkw=spark+plugs+iridium" target="_blank" rel="noopener" class="cat-card">
         <div class="cat-icon" style="background:#FAEEDA;">
           <svg viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         </div>
         <div class="cat-name">Spark Plugs & Ignition</div>
-        <div class="cat-count">120+ SKUs available</div>
+        <div class="cat-meta">120+ SKUs</div>
       </a>
-      <a href="https://www.ebay.com/sch/i.html?_nkw=car+battery" target="_blank" class="cat-card">
+      <a href="https://www.ebay.com/sch/i.html?_nkw=car+battery+agm" target="_blank" rel="noopener" class="cat-card">
         <div class="cat-icon" style="background:#FAECE7;">
           <svg viewBox="0 0 24 24" fill="none" stroke="#993C1D" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
         </div>
         <div class="cat-name">Batteries</div>
-        <div class="cat-count">60+ SKUs available</div>
+        <div class="cat-meta">60+ SKUs</div>
       </a>
-      <a href="https://www.ebay.com/sch/i.html?_nkw=performance+suspension" target="_blank" class="cat-card">
+      <a href="https://www.ebay.com/sch/i.html?_nkw=performance+suspension+intake" target="_blank" rel="noopener" class="cat-card">
         <div class="cat-icon" style="background:#EEEDFE;">
           <svg viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
         </div>
         <div class="cat-name">Performance Upgrades</div>
-        <div class="cat-count">90+ SKUs available</div>
+        <div class="cat-meta">90+ SKUs</div>
       </a>
     </div>
   </div>
 </section>
 
-<!-- ── FEATURED PRODUCTS ── -->
-<section class="prod-section">
+<!-- FEATURED PRODUCTS -->
+<section class="section-alt">
   <div class="container">
-    <div class="section-header">
-      <div>
-        <div class="label">Featured listings</div>
-        <div class="section-title">Top sellers this month</div>
+    <div class="section-head">
+      <div class="section-head-row">
+        <div>
+          <span class="eyebrow">Featured listings</span>
+          <h2 class="h2"><strong>Top sellers</strong> this month</h2>
+        </div>
+        <a href="https://www.ebay.com" target="_blank" rel="noopener" class="view-link">
+          All listings on eBay
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
       </div>
-      <a href="https://www.ebay.com" target="_blank" class="view-all">
-        View all on eBay
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
     </div>
     <div class="prod-grid">
-      <!-- Product 1 -->
       <div class="prod-card">
-        <div class="prod-img">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
+        <div class="prod-thumb">
+          <div class="prod-pill pill-hot">Best seller</div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
         </div>
         <div class="prod-body">
           <div class="prod-brand">EBC Brakes</div>
           <div class="prod-name">Greenstuff 2000 Brake Pads — Front Set</div>
           <div class="prod-foot">
             <div class="prod-price">$58.99</div>
-            <span class="prod-badge badge-pop">Best Seller</span>
+            <a href="https://www.ebay.com/sch/i.html?_nkw=EBC+Greenstuff+brake+pads" target="_blank" rel="noopener" class="prod-action">
+              View
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
           </div>
-          <a href="https://www.ebay.com/sch/i.html?_nkw=EBC+Greenstuff+brake+pads" target="_blank" class="prod-cta">View on eBay →</a>
         </div>
       </div>
-      <!-- Product 2 -->
       <div class="prod-card">
-        <div class="prod-img">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        <div class="prod-thumb">
+          <div class="prod-pill pill-hot">Top rated</div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
         </div>
         <div class="prod-body">
           <div class="prod-brand">K&N Filters</div>
           <div class="prod-name">High-Flow Replacement Air Filter 33-2304</div>
           <div class="prod-foot">
             <div class="prod-price">$42.50</div>
-            <span class="prod-badge badge-pop">Top Rated</span>
+            <a href="https://www.ebay.com/sch/i.html?_nkw=K%26N+33-2304" target="_blank" rel="noopener" class="prod-action">
+              View
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
           </div>
-          <a href="https://www.ebay.com/sch/i.html?_nkw=K%26N+33-2304" target="_blank" class="prod-cta">View on eBay →</a>
         </div>
       </div>
-      <!-- Product 3 -->
       <div class="prod-card">
-        <div class="prod-img">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <div class="prod-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         </div>
         <div class="prod-body">
           <div class="prod-brand">NGK</div>
           <div class="prod-name">Iridium IX Spark Plugs — Set of 4</div>
           <div class="prod-foot">
             <div class="prod-price">$34.00</div>
-            <span class="prod-badge badge-new">Popular</span>
+            <a href="https://www.ebay.com/sch/i.html?_nkw=NGK+iridium+spark+plugs" target="_blank" rel="noopener" class="prod-action">
+              View
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
           </div>
-          <a href="https://www.ebay.com/sch/i.html?_nkw=NGK+iridium+spark+plugs" target="_blank" class="prod-cta">View on eBay →</a>
         </div>
       </div>
-      <!-- Product 4 -->
       <div class="prod-card">
-        <div class="prod-img">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <div class="prod-thumb">
+          <div class="prod-pill pill-new">New</div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
         </div>
         <div class="prod-body">
           <div class="prod-brand">Eibach</div>
           <div class="prod-name">Pro-Kit Lowering Springs — Civic 10th Gen</div>
           <div class="prod-foot">
             <div class="prod-price">$189.00</div>
-            <span class="prod-badge badge-new">New</span>
+            <a href="https://www.ebay.com/sch/i.html?_nkw=Eibach+Pro-Kit+Civic" target="_blank" rel="noopener" class="prod-action">
+              View
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
           </div>
-          <a href="https://www.ebay.com/sch/i.html?_nkw=Eibach+Pro-Kit+Civic" target="_blank" class="prod-cta">View on eBay →</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── WHY VAULTAUTO ── -->
-<section class="why-section" id="why">
+<!-- WHY VAULTAUTO -->
+<section class="section" id="why">
   <div class="container">
-    <div class="label">Why VaultAuto</div>
-    <div class="section-title">Built for the serious driver</div>
-    <div class="feat-grid">
-      <div class="feat-item">
-        <div class="feat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-        </div>
-        <div class="feat-title">Authorized reseller</div>
-        <div class="feat-desc">We source directly from licensed distributors. Every part is brand-new, genuine, and covered by manufacturer warranty.</div>
+    <div class="section-head">
+      <span class="eyebrow">Why VaultAuto</span>
+      <h2 class="h2">Built on trust,<br><strong>backed by data.</strong></h2>
+      <p class="lead" style="margin-top:14px;">We do one thing and do it well — get the exact part to your door, fast.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div class="why-title">Authorized reseller — every part genuine</div>
+        <div class="why-desc">We source exclusively from licensed US distributors. Every part is brand-new, OEM-spec or better, and covered by manufacturer warranty. No gray market, no counterfeits.</div>
       </div>
-      <div class="feat-item">
-        <div class="feat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 16H9m10 0h3v-3.15a4 4 0 00-1.17-2.83L19 8h-5"/><path d="M5 4h3l2 7H5a2 2 0 000 4h1"/><circle cx="7.5" cy="18.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/></svg>
-        </div>
-        <div class="feat-title">Verified fitment</div>
-        <div class="feat-desc">All listings include Year / Make / Model compatibility data verified against ACES standards. No guesswork, no wrong parts.</div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div class="why-title">Fitment verified before it ships</div>
+        <div class="why-desc">All listings use ACES-standard Year / Make / Model data. If you enter your vehicle on eBay, you only see parts confirmed to fit. Wrong part returns drop to near zero.</div>
       </div>
-      <div class="feat-item">
-        <div class="feat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-        </div>
-        <div class="feat-title">Fast, free shipping</div>
-        <div class="feat-desc">Free shipping on all orders $49+. Most in-stock parts arrive within 3–5 business days anywhere in the contiguous US.</div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div class="why-title">Fast shipping — free on orders $49+</div>
+        <div class="why-desc">Most in-stock parts arrive within 3–5 business days anywhere in the contiguous US. Orders placed before 2 PM EST typically ship same day.</div>
       </div>
-      <div class="feat-item">
-        <div class="feat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg>
-        </div>
-        <div class="feat-title">Hassle-free returns</div>
-        <div class="feat-desc">30-day return window on all orders. If something isn't right, we make it right — no questions asked.</div>
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <div class="why-title">30-day returns, no questions asked</div>
+        <div class="why-desc">Ordered the wrong part? Changed your mind? We'll accept it back within 30 days in original condition. All orders are additionally covered by eBay's Money Back Guarantee.</div>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-num"><strong>500</strong>+</div>
+        <div class="stat-label">Verified reviews</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><strong>4.9</strong>★</div>
+        <div class="stat-label">eBay seller rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><strong>600</strong>+</div>
+        <div class="stat-label">SKUs available</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><strong>3–5</strong></div>
+        <div class="stat-label">Day avg. delivery</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── REVIEWS ── -->
-<section class="testi-section" id="reviews">
+<!-- REVIEWS -->
+<section class="section-alt" id="reviews">
   <div class="container">
-    <div class="label">Customer reviews</div>
-    <div class="section-title">What buyers are saying</div>
-    <div class="testi-grid">
-      <div class="testi-card">
+    <div class="section-head">
+      <span class="eyebrow">Customer reviews</span>
+      <h2 class="h2">What real buyers<br><strong>are saying</strong></h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
         <div class="stars">
           <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -474,11 +625,16 @@
           <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
-        <p class="testi-text">"Ordered EBC pads for my Civic. Arrived in 4 days, perfect fit, no squeaking whatsoever. Packaging was solid. Will definitely order again."</p>
-        <div class="testi-author">Jason M.</div>
-        <div class="testi-meta">2018 Honda Civic · Verified eBay buyer</div>
+        <p class="review-text">"Ordered EBC pads for my Civic. Arrived in 4 days, fit perfectly, zero squeaking. Packaging was solid. Will definitely be ordering from VaultAuto again."</p>
+        <div class="review-divider"></div>
+        <div class="review-author">Jason M.</div>
+        <div class="review-vehicle">2018 Honda Civic Si</div>
+        <div class="verified-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          Verified eBay buyer
+        </div>
       </div>
-      <div class="testi-card">
+      <div class="review-card">
         <div class="stars">
           <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -486,11 +642,16 @@
           <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
-        <p class="testi-text">"K&N filter was exactly as described. Fast shipping, well-packaged, genuine product. Solid seller — buying from these guys again for sure."</p>
-        <div class="testi-author">Rachel T.</div>
-        <div class="testi-meta">2020 Toyota Camry · Verified eBay buyer</div>
+        <p class="review-text">"K&N filter exactly as described — fast shipping, well-packaged, genuine product. Solid seller. I've already told two friends about this store."</p>
+        <div class="review-divider"></div>
+        <div class="review-author">Rachel T.</div>
+        <div class="review-vehicle">2020 Toyota Camry XSE</div>
+        <div class="verified-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          Verified eBay buyer
+        </div>
       </div>
-      <div class="testi-card">
+      <div class="review-card">
         <div class="stars">
           <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -498,62 +659,97 @@
           <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
-        <p class="testi-text">"Great price on NGK plugs — way cheaper than the local parts store. Legit product. Customer service replied same day when I had a fitment question."</p>
-        <div class="testi-author">Derek W.</div>
-        <div class="testi-meta">2019 Subaru WRX · Verified eBay buyer</div>
+        <p class="review-text">"Way cheaper than my local parts store for the same NGK plugs. Customer service replied within hours when I had a fitment question. Legit operation."</p>
+        <div class="review-divider"></div>
+        <div class="review-author">Derek W.</div>
+        <div class="review-vehicle">2019 Subaru WRX STI</div>
+        <div class="verified-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          Verified eBay buyer
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── CTA ── -->
+<!-- CTA -->
 <section class="cta-section">
   <div class="container">
-    <div class="ebay-dots">
-      <div class="dot" style="background:#E53238;"></div>
-      <div class="dot" style="background:#0064D2;"></div>
-      <div class="dot" style="background:#F5AF02;"></div>
-      <div class="dot" style="background:#86B817;"></div>
+    <div class="ebay-badge">
+      <div class="ebay-dots">
+        <div class="ebay-dot" style="background:#E53238;"></div>
+        <div class="ebay-dot" style="background:#0064D2;"></div>
+        <div class="ebay-dot" style="background:#F5AF02;"></div>
+        <div class="ebay-dot" style="background:#86B817;"></div>
+      </div>
+      <span>All orders fulfilled via eBay</span>
     </div>
-    <h2>Ready to order?</h2>
-    <p>All purchases are processed and protected by eBay's Money Back Guarantee. Shop with confidence.</p>
-    <a href="https://www.ebay.com" target="_blank" class="btn-primary" style="font-size:15px;padding:15px 36px;">
-      Browse All Listings on eBay
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    <h2 class="h2" style="max-width:420px;margin:0 auto 16px;">Ready to find your part?</h2>
+    <p class="lead" style="margin: 0 auto 40px;">Every purchase is protected by eBay's Money Back Guarantee. Fast shipping, easy returns, genuine parts.</p>
+    <a href="https://www.ebay.com" target="_blank" rel="noopener" class="btn btn-dark" style="font-size:15px;padding:15px 34px;">
+      Browse all listings on eBay
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
     </a>
-    <p class="ebay-note">All orders fulfilled through eBay · Secure checkout · Buyer protection included</p>
+    <p class="cta-note">Secure checkout · Buyer protection included · <a href="mailto:support@vaultauto.com">Questions? Email us</a></p>
   </div>
 </section>
 
-<!-- ── FOOTER ── -->
+<!-- FOOTER -->
 <footer>
-  <div class="container footer-inner">
-    <a href="#" class="footer-logo">Vault<span>Auto</span></a>
-    <ul class="footer-links">
-      <li><a href="https://www.ebay.com" target="_blank">eBay Store</a></li>
-      <li><a href="mailto:support@vaultauto.com">Contact</a></li>
-      <li><a href="#">Returns Policy</a></li>
-      <li><a href="#">Fitment Guide</a></li>
-    </ul>
-    <div class="footer-copy">© 2025 VaultAuto. All rights reserved.</div>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">Vault<em>Auto</em></a>
+        <p>Quality auto parts — brakes, filters, spark plugs and performance upgrades — shipped fast from the US.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="https://www.ebay.com/sch/i.html?_nkw=brake+pads" target="_blank" rel="noopener">Brake Pads & Rotors</a></li>
+          <li><a href="https://www.ebay.com/sch/i.html?_nkw=car+air+filter" target="_blank" rel="noopener">Air & Oil Filters</a></li>
+          <li><a href="https://www.ebay.com/sch/i.html?_nkw=spark+plugs" target="_blank" rel="noopener">Spark Plugs</a></li>
+          <li><a href="https://www.ebay.com/sch/i.html?_nkw=performance+suspension" target="_blank" rel="noopener">Performance</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="mailto:support@vaultauto.com">Contact us</a></li>
+          <li><a href="#">Returns policy</a></li>
+          <li><a href="#">Fitment guide</a></li>
+          <li><a href="https://www.ebay.com" target="_blank" rel="noopener">eBay store</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About VaultAuto</a></li>
+          <li><a href="#">Authorized reseller</a></li>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Terms of service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 VaultAuto. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
   </div>
 </footer>
 
 <script>
-  document.querySelector('.hamburger').addEventListener('click', function() {
-    const links = document.querySelector('.nav-links');
-    if (links.style.display === 'flex') {
-      links.style.display = '';
-    } else {
-      links.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:white;padding:16px 24px;gap:16px;border-bottom:0.5px solid rgba(0,0,0,0.1);z-index:99;';
-    }
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const id = this.getAttribute('href');
+    if (id === '#') return;
+    const target = document.querySelector(id);
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', function(e) {
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
-    });
-  });
+});
 </script>
 </body>
 </html>
